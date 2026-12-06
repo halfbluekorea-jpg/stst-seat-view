@@ -314,6 +314,16 @@ def main():
     def loop(there):
         return there + list(reversed(there[:-1]))
 
+    def timed(samples):
+        """(t, x, y) snapshots become a polyline and length-based keys."""
+        pts = [(s[1], s[2]) for s in samples]
+        cum = [0.0]
+        for i in range(1, len(pts)):
+            cum.append(cum[-1] + float(np.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])))
+        total = cum[-1] or 1.0
+        keys = [{"t": int(s[0]), "u": round(cum[i] / total, 4)} for i, s in enumerate(samples)]
+        return pts, keys
+
     # Cosmic Dance, from the 2F balcony video. Points go out and back once;
     # the key lists run that trip twice. Viewer's left is the A side.
     # Outer guardians leave the frame on the side walks, so the far end is
@@ -429,9 +439,33 @@ def main():
         "같은 후기에 우라누스·넵튠이 A블록 쪽으로도 조금 온다고 되어 있습니다. 추정입니다.",
         "同じ観覧記に、ウラヌスとネプチューンがAブロック側へも少し来るとあります。推定です。",
     )
-    bj_note = (
-        "1기 후기: 전주에 D블록 계단을 함께 내려 L자 코너에서 포즈, 후렴에 다시 D측으로 내려 뒤 통로를 걷습니다. 250초 영상의 그림은 보지 못했고, 소리의 큰 구간에 시각만 맞춰 두었습니다. 3기 확인 전.",
-        "1期の観覧記: 前奏でDブロックの階段を二人で降りL字でポーズ、サビで再びD側から降り後方通路を歩きます。250秒の映像そのものは見ておらず、音の大きい区間に時刻だけ合わせています。3期は未確認。",
+    bj_inner_note = (
+        "분석 영상 0:00은 돌출 앞. 0:12–0:28에 앞줄을 가로질러 본무대로 올라가고, 0:40에는 무대 위입니다. 2:00 이후는 돌출 대형입니다. 점과 점 사이는 직선입니다.",
+        "解析動画の0:00は花道の前。0:12–0:28に最前列を横切って本舞台へ上がり、0:40にはステージ上です。2:00以降は花道の隊形です。点と点の間は直線です。",
+    )
+    bj_moon_note = (
+        "0:00 돌출 끝, 0:40 본무대, 1:44 돌출 앞오른쪽(객석 쪽), 2:40 돌출, 3:00 돌출 중앙.",
+        "0:00は花道の先端、0:40は本舞台、1:44は花道の前右（客席側）、2:40は花道、3:00は花道の中央。",
+    )
+    bj_chibi_note = (
+        "0:00 돌출 끝. 1:44에는 본무대 뒤쪽 일렬, 2:40 돌출 위, 3:00 본무대 쪽. 깊은 객석 통로는 확인되지 않았습니다.",
+        "0:00は花道の先端。1:44は本舞台奥の一列、2:40は花道の上、3:00は本舞台側。客席の奥の通路は確認できませんでした。",
+    )
+    bj_saturn_note = (
+        "0:00 돌출 왼쪽 통로. 0:24–0:56 A측 통로에 있습니다. 객석 호 안으로 들어가 몇 열인지는 불명확합니다. 1:44 본무대 뒤, 3:00 A측 어깨.",
+        "0:00は花道の左通路。0:24–0:56はA側の通路。客席の弧の中に入り何列かは不明です。1:44は本舞台奥、3:00はA側の肩。",
+    )
+    bj_outer_note = (
+        "0:00 D측 어깨. 0:16–0:20 D측으로 내려갑니다. 통로 끝의 열 번호는 불명확합니다. 1:44 본무대 뒤 일렬, 3:00 돌출 모서리 또는 D측 어깨.",
+        "0:00はD側の肩。0:16–0:20にD側へ降ります。通路の先の列番号は不明です。1:44は本舞台奥の一列、3:00は花道の角またはD側の肩。",
+    )
+    bj_pluto_note = (
+        "0:00 A측 어깨. 이후 상당 시간은 본무대·돌출 위이고, 3:00 돌출 오른쪽 아래. 깊은 객석 경로는 확인되지 않았습니다.",
+        "0:00はA側の肩。その後の多くは本舞台と花道の上で、3:00は花道の右下。客席の奥の経路は確認できませんでした。",
+    )
+    bj_tuxedo_note = (
+        "2:40 돌출 끝에 흰색 가면 표식이 보이고, 3:00에는 치비문과 함께 본무대 쪽으로 올라가 있습니다. 그 전은 도표에서 분리하지 못했습니다.",
+        "2:40に花道の先端へ白い仮面の印が見え、3:00にはちびムーンと本舞台側へ上がっています。それ以前は図から分離できませんでした。",
     )
     stage_only = (
         "이 곡에서 이 멤버의 객석 하강은 확인된 자료가 없습니다. 무대 위 위치로만 둡니다.",
@@ -542,26 +576,64 @@ def main():
             "id": "brilliant",
             "title": {"ko": "브릴리언트 저스티스", "ja": "Brilliant Justice"},
             "durationSec": 250,
-            "audioExpect": "250초. brilliant_justice.m4a(유튜브 3EhDxkQ_3x4에서 뽑은 파일, 0:00이 시작) 기준. 영상 화면은 이 환경에서 보지 못했습니다.",
-            "status": "estimated",
+            "audioExpect": "250초 음원(brilliant_justice.m4a)과 230초 분석 영상. 영상에는 소리가 없고 첫 프레임이 이미 공연 대형이므로 시작 오프셋은 0초입니다. 230초 이후 20초는 영상 밖이라 마지막 대형을 유지합니다.",
+            "status": "video-formation",
             "statusLabel": {
-                "ko": "동선 추정 / 자료 모집 중 (1기 후기, 소리만 맞춤)",
-                "ja": "動線は推定 / 情報募集中（1期の観覧記、音だけ合わせ）",
+                "ko": "분석 영상으로 대형·초반 하강 확인. 통로가 닿는 열 번호만 대략.",
+                "ja": "解析動画で隊形と序盤の降下を確認。通路が届く列番号だけ概算。",
             },
             "lighting": [
-                {"t": 0, "key": "#9ecbff", "floor": "#1d3c72"},
-                {"t": 48, "key": "#ff8b8b", "floor": "#7a2848"},
+                {"t": 0, "key": "#9ecbff", "floor": "#243878"},
+                {"t": 28, "key": "#c9a6ff", "floor": "#5a2d78"},
+                {"t": 56, "key": "#ff8b8b", "floor": "#7a2848"},
                 {"t": 120, "key": "#b9d7ff", "floor": "#24406e"},
-                {"t": 165, "key": "#ffd0ea", "floor": "#6a3058"},
+                {"t": 160, "key": "#ffd0ea", "floor": "#6a3058"},
+                {"t": 200, "key": "#9ecbff", "floor": "#1d3c72"},
             ],
             "performers": [
-                performer("uranus", loop(d_back), bj_intro, "fan-report-period1", *bj_note),
-                performer("neptune", loop(d_back), bj_intro, "fan-report-period1", *bj_note),
-                performer("moon", loop([(420, 200), (420, 250), (420, 200)]), [{"t": 0, "u": 0}, {"t": 250, "u": 0}], "no-aisle-report", *stage_only),
-                performer("mercury", loop([(480, 210), (500, 250), (480, 210)]), [{"t": 0, "u": 0}, {"t": 250, "u": 0}], "no-aisle-report", *stage_only),
-                performer("mars", loop([(360, 210), (340, 250), (360, 210)]), [{"t": 0, "u": 0}, {"t": 250, "u": 0}], "no-aisle-report", *stage_only),
-                performer("jupiter", loop([(510, 200), (520, 240), (510, 200)]), [{"t": 0, "u": 0}, {"t": 250, "u": 0}], "no-aisle-report", *stage_only),
-                performer("venus", loop([(330, 200), (320, 240), (330, 200)]), [{"t": 0, "u": 0}, {"t": 250, "u": 0}], "no-aisle-report", *stage_only),
+                performer("mars", *timed([
+                    (0, 479, 365), (16, 360, 430), (24, 330, 190), (40, 355, 160),
+                    (72, 360, 165), (120, 330, 390), (160, 360, 340), (180, 360, 200), (250, 360, 200),
+                ]), "video-front-sweep", *bj_inner_note),
+                performer("venus", *timed([
+                    (0, 502, 328), (16, 390, 390), (26, 300, 200), (40, 340, 165),
+                    (72, 470, 160), (120, 510, 380), (160, 470, 320), (180, 500, 200), (250, 500, 200),
+                ]), "video-front-sweep", *bj_inner_note),
+                performer("mercury", *timed([
+                    (0, 354, 370), (16, 420, 390), (27, 380, 175), (40, 404, 145),
+                    (72, 430, 230), (104, 530, 260), (120, 430, 250), (160, 470, 340),
+                    (180, 380, 300), (250, 380, 300),
+                ]), "video-front-sweep", *bj_inner_note),
+                performer("jupiter", *timed([
+                    (0, 327, 346), (18, 500, 340), (27, 520, 185), (40, 470, 160),
+                    (72, 400, 230), (120, 340, 210), (160, 400, 280), (180, 480, 300), (250, 480, 300),
+                ]), "video-front-sweep", *bj_inner_note),
+                performer("moon", *timed([
+                    (0, 423, 385), (28, 410, 300), (40, 420, 155), (104, 510, 380),
+                    (160, 420, 330), (180, 420, 250), (250, 420, 250),
+                ]), "video-tip-and-stage", *bj_moon_note),
+                performer("chibi", *timed([
+                    (0, 400, 385), (104, 430, 165), (160, 420, 200), (180, 420, 145), (250, 420, 145),
+                ]), "video-stage-thrust", *bj_chibi_note),
+                performer("saturn", *timed([
+                    (0, 315, 302), (24, 210, 420), (56, 220, 400), (104, 390, 165),
+                    (160, 340, 250), (180, 250, 160), (250, 250, 160),
+                ]), "video-A-aisle-depth-approx", *bj_saturn_note),
+                performer("uranus", *timed([
+                    (0, 516, 260), (20, 640, 300), (40, 530, 165), (104, 360, 160),
+                    (160, 400, 230), (180, 340, 360), (250, 340, 360),
+                ]), "video-D-shoulder-depth-approx", *bj_outer_note),
+                performer("neptune", *timed([
+                    (0, 525, 249), (16, 620, 320), (40, 500, 165), (104, 500, 165),
+                    (160, 500, 250), (180, 580, 160), (250, 580, 160),
+                ]), "video-D-shoulder-depth-approx", *bj_outer_note),
+                performer("pluto", *timed([
+                    (0, 306, 250), (40, 360, 170), (104, 540, 160), (160, 430, 210),
+                    (180, 500, 360), (250, 500, 360),
+                ]), "video-stage-formation", *bj_pluto_note),
+                performer("tuxedo", *timed([
+                    (0, 420, 170), (150, 420, 170), (160, 416, 370), (180, 440, 145), (250, 440, 145),
+                ]), "video-late-entrance", *bj_tuxedo_note),
             ],
         },
     ]
