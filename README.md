@@ -24,9 +24,7 @@ npm run preview
 
 ### GitHub Pages
 
-1. `npm run build`
-2. `dist` 안의 파일을 Pages가 서빙하는 브랜치(예를 들면 `gh-pages`)의 루트에 올립니다.
-3. `vite.config.js` 의 `base` 는 `'./'` 라서 프로젝트 사이트 하위 경로에서도 동작합니다.
+`main`에 푸시하면 `.github/workflows/pages.yml`이 `dist/`를 GitHub Pages로 배포합니다. 주소는 `https://halfbluekorea-jpg.github.io/stst-seat-view/` 이고, Vite `base`는 `/stst-seat-view/` 입니다. Pages 소스는 GitHub Actions로 켜 두어야 합니다.
 
 ### Vercel
 

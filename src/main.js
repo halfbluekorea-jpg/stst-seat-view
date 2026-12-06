@@ -417,11 +417,16 @@ function loop(now) {
 }
 
 async function boot() {
+  const base = import.meta.env.BASE_URL;
+  const load = (name) => fetch(`${base}data/${name}`).then((r) => {
+    if (!r.ok) throw new Error(`${name} ${r.status}`);
+    return r.json();
+  });
   const [venue, seatDoc, sceneDoc, tipDoc] = await Promise.all([
-    fetch("./data/venue.json").then((r) => r.json()),
-    fetch("./data/seats.json").then((r) => r.json()),
-    fetch("./data/scenes.json").then((r) => r.json()),
-    fetch("./data/tips.json").then((r) => r.json()),
+    load("venue.json"),
+    load("seats.json"),
+    load("scenes.json"),
+    load("tips.json"),
   ]);
   state.venue = venue;
   state.seats = seatDoc.seats;

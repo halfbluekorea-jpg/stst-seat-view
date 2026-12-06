@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "./",
+  base: "/stst-seat-view/",
   server: { host: "127.0.0.1", port: 5173 },
 });
