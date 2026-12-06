@@ -314,20 +314,23 @@ def main():
     def loop(there):
         return there + list(reversed(there[:-1]))
 
-    # Cosmic Dance aisle paths. Heart = start. Out-and-back polylines.
+    # Cosmic Dance, from the 2F balcony video. Points go out and back once;
+    # the key lists run that trip twice. Viewer's left is the A side.
+    # Outer guardians leave the frame on the side walks, so the far end is
+    # the last point still on the drawing, not a confirmed seat.
     cosmic = {
-        "valcia": loop([(420, 184), (348, 230), (250, 240), (170, 280), (140, 340), (155, 400), (190, 440)]),
-        "jupiter": loop([(513, 270), (530, 310), (540, 350), (510, 385)]),
-        "neptune": loop([(443, 248), (490, 270), (520, 310), (500, 350)]),
-        "uranus": loop([(443, 218), (470, 250), (500, 290), (480, 330)]),
-        "pluto": loop([(399, 218), (370, 250), (340, 290), (360, 330)]),
-        "saturn": loop([(399, 248), (360, 280), (330, 320), (350, 360)]),
-        "venus": loop([(331, 270), (320, 320), (300, 365), (340, 395)]),
-        "mars": loop([(340, 342), (310, 370), (300, 400)]),
-        "mercury": loop([(500, 342), (530, 370), (545, 400)]),
-        "moon": loop([(418, 378), (416, 410), (416, 450)]),
-        "chibi": loop([(388, 378), (390, 410), (400, 440)]),
-        "tuxedo": loop([(446, 378), (430, 340), (420, 300)]),
+        "valcia": loop([(420, 184), (348, 230), (250, 245), (170, 290), (140, 350), (155, 410)]),
+        "pluto": loop([(400, 190), (348, 230), (240, 250), (160, 300), (135, 360), (155, 420)]),
+        "saturn": loop([(370, 200), (330, 245), (210, 280), (145, 330), (140, 400)]),
+        "uranus": loop([(441, 190), (494, 230), (580, 250), (670, 300), (695, 370)]),
+        "neptune": loop([(500, 205), (530, 250), (620, 280), (675, 340), (685, 410)]),
+        "venus": loop([(300, 200), (331, 271), (325, 340), (335, 375)]),
+        "mars": loop([(360, 205), (345, 300), (325, 365)]),
+        "jupiter": loop([(530, 200), (513, 270), (530, 340), (520, 375)]),
+        "mercury": loop([(470, 205), (500, 310), (525, 370)]),
+        "moon": loop([(420, 185), (418, 280), (416, 362)]),
+        "chibi": loop([(400, 195), (400, 290), (400, 370)]),
+        "tuxedo": loop([(420, 160), (420, 230), (420, 280)]),
     }
 
     # Moonlight / Brilliant Justice: fan-report shapes, not frame-traced.
@@ -347,20 +350,25 @@ def main():
         {"t": 78, "u": 1},
         {"t": 128, "u": 1},
     ]
-    cosmic_keys = [
-        {"t": 0, "u": 0},
-        {"t": 52, "u": 0},
-        {"t": 78, "u": 1},
-        {"t": 108, "u": 0},
-        {"t": 177, "u": 0},
+    # Two descents. u=1 is the far point of an out-and-back polyline.
+    cosmic_a_side = [
+        {"t": 0, "u": 0}, {"t": 75, "u": 0}, {"t": 83, "u": 1}, {"t": 96, "u": 0},
+        {"t": 140, "u": 0}, {"t": 146, "u": 1}, {"t": 153, "u": 0}, {"t": 177, "u": 0},
     ]
-    valcia_keys = [
-        {"t": 0, "u": 0},
-        {"t": 50, "u": 0},
-        {"t": 72, "u": 1},
-        {"t": 108, "u": 1},
-        {"t": 128, "u": 0},
-        {"t": 177, "u": 0},
+    cosmic_d_side = [
+        {"t": 0, "u": 0}, {"t": 75, "u": 0}, {"t": 82, "u": 1}, {"t": 95, "u": 0},
+        {"t": 140, "u": 0}, {"t": 145, "u": 1}, {"t": 152, "u": 0}, {"t": 177, "u": 0},
+    ]
+    cosmic_thrust = [
+        {"t": 0, "u": 0}, {"t": 60, "u": 0}, {"t": 78, "u": 1}, {"t": 105, "u": 0},
+        {"t": 135, "u": 1}, {"t": 165, "u": 0}, {"t": 177, "u": 0},
+    ]
+    cosmic_tip = [
+        {"t": 0, "u": 0}, {"t": 73, "u": 0}, {"t": 76, "u": 1}, {"t": 103, "u": 0},
+        {"t": 132, "u": 0}, {"t": 137, "u": 1}, {"t": 143, "u": 0}, {"t": 177, "u": 0},
+    ]
+    cosmic_tuxedo = [
+        {"t": 0, "u": 0}, {"t": 75, "u": 0}, {"t": 77, "u": 1}, {"t": 90, "u": 0}, {"t": 177, "u": 0},
     ]
     moon_keys = [
         {"t": 0, "u": 0},
@@ -389,13 +397,29 @@ def main():
         "동선 그림(아이노 스타샤인)의 좌표. 객석에 내려간 시각은 무대 카메라에 통로가 거의 안 보여 대략 0:30–1:18로 맞춰 두었습니다.",
         "ルート図の座標です。客席に降りた時刻は舞台カメラでは通路がほとんど見えず、おおよそ0:30–1:18に置いています。",
     )
-    cosmic_note = (
-        "2층 영상에서 약 0:52–1:48에 돌출 계단과 통로로 내려오는 것이 보입니다. 누가 어느 열까지 갔는지는 좌석 단위로 확정하지 못했고, 발시아의 A블록 계단은 작성자 포스트를 따랐습니다.",
-        "2階映像では約0:52–1:48に花道の段と通路へ降りています。誰が何列まで行ったかは席単位では確定できず、バルシアのAブロック階段は投稿者のポストに拠っています。",
+    cosmic_note_a = (
+        "2층 영상: 1:15와 2:20에 플루토·새턴이 객석에서 보아 왼쪽(A측) 계단으로 내려 바깥 통로로 나갔다가 1:36, 2:33에 돌아옵니다. 통로 끝은 화면 밖이라 어디까지인지는 추정입니다.",
+        "2階映像: 1:15と2:20にプルートとサターンが客席から見て左（A側）の階段を降り、1:36と2:33に戻ります。通路の先はフレーム外なので、どこまでかは推定です。",
+    )
+    cosmic_note_d = (
+        "2층 영상: 1:15와 2:20에 우라누스·넵튠이 객석에서 보아 오른쪽(D측) 계단으로 내려 1:22·2:25에 화면 밖으로 나갔다가 1:35, 2:32에 돌아옵니다. 통로 끝은 추정입니다.",
+        "2階映像: 1:15と2:20にウラヌスとネプチューンが客席から見て右（D側）の階段を降り、1:22と2:25にフレーム外へ出て1:35と2:32に戻ります。通路の先は推定です。",
+    )
+    cosmic_note_thrust = (
+        "2층 영상: 1:00에 돌출 쪽으로 나왔다가 1:18에는 돌출 양쪽 계단 위에서 춤추고 1:45에 본무대로 돌아옵니다. 2:15에 다시 돌출 기슭으로 퍼집니다. 객석 깊은 통로까지는 내려가지 않습니다.",
+        "2階映像: 1:00に花道へ出て1:18には花道両脇の段で踊り、1:45に本舞台へ戻ります。2:15に再び花道の付け根へ広がります。客席の奥の通路までは降りていません。",
+    )
+    cosmic_note_tip = (
+        "2층 영상: 1:13과 2:12에 돌출 중앙을 걸어 1:16에 끝이 가장 가깝고, 1:43과 2:23에 본무대로 돌아옵니다.",
+        "2階映像: 1:13と2:12に花道の中央を歩き、1:16に先端が最も近く、1:43と2:23に本舞台へ戻ります。",
     )
     valcia_note = (
-        "코즈믹 댄스에서 발시아가 A블록 계단을 쓴다는 작성자 포스트가 있습니다. 계단 위의 정확한 멈춤 위치는 영상으로 확정하지 못했습니다.",
-        "コズミックダンスでヴァルシアがAブロックの階段を使う、という投稿があります。階段上の正確な位置は映像では確定できていません。",
+        "작성자 포스트에는 코즈믹 댄스에서 발시아가 A블록 계단을 쓴다고 되어 있습니다. 2층 영상 패스에서는 발시아를 따로 따라가지 못해, A측 하강과 같은 시각에 맞춰 두었습니다. 멈춘 자리는 추정입니다.",
+        "投稿ではコズミックダンスでヴァルシアがAブロックの階段を使うとあります。2階映像ではヴァルシアを個別に追えていないので、A側の降下と同じ時刻に置いています。止まった位置は推定です。",
+    )
+    tuxedo_note = (
+        "2층 영상: 대부분 본무대 중앙에 있고, 1:17 무렵 돌출 안쪽만 잠깐 밟습니다.",
+        "2階映像: ほとんど本舞台の中央にいて、1:17頃に花道の奥を少し踏むだけです。",
     )
     moon_note = (
         "1기 관람 후기(2026-05, 아메바 블로그)의 D블록 옆 하강 → 소파석 손인사 → 맨 앞 통로. 3기 확인 전이라 추정입니다. 후렴으로 보이는 큰 소리 구간에 맞춰 두었습니다.",
@@ -451,29 +475,37 @@ def main():
             "audioExpect": "177초. 2층 직캠(0:00이 곡 시작)을 기준으로 맞췄습니다.",
             "status": "partial",
             "statusLabel": {
-                "ko": "하강 구간은 2층 영상으로 확인. 사람별 경로는 일부 추정.",
-                "ja": "降りる時間帯は2階映像で確認。人ごとの経路は一部推定。",
+                "ko": "2층 영상으로 두 번 하강(약 1:13, 2:12)을 맞춤. 통로 끝은 화면 밖.",
+                "ja": "2階映像で2回の降下（約1:13、2:12）を合わせた。通路の先はフレーム外。",
             },
             "lighting": [
-                {"t": 0, "key": "#6aa6ff", "floor": "#24368a"},
-                {"t": 25, "key": "#ffd56a", "floor": "#c9842a"},
-                {"t": 50, "key": "#7eb6ff", "floor": "#2a3f86"},
-                {"t": 120, "key": "#ff7ad9", "floor": "#8a2d6a"},
-                {"t": 155, "key": "#8eb6ff", "floor": "#24368a"},
+                {"t": 0, "key": "#b48cff", "floor": "#4a2d78"},
+                {"t": 4, "key": "#7eb6ff", "floor": "#2450a0"},
+                {"t": 18, "key": "#5fd0c8", "floor": "#1c6a72"},
+                {"t": 21, "key": "#3a62e0", "floor": "#c9842a"},
+                {"t": 50, "key": "#6a78d0", "floor": "#2a3068"},
+                {"t": 58, "key": "#f4f7ff", "floor": "#3a4a88"},
+                {"t": 95, "key": "#ff7ad9", "floor": "#a02878"},
+                {"t": 105, "key": "#4a6ad0", "floor": "#1c2858"},
+                {"t": 119, "key": "#ff8ec8", "floor": "#c8b0ff"},
+                {"t": 123, "key": "#3dffa0", "floor": "#1a6a40"},
+                {"t": 137, "key": "#2ee06a", "floor": "#146838"},
+                {"t": 140, "key": "#3a62e0", "floor": "#243068"},
+                {"t": 161, "key": "#1a2040", "floor": "#121628"},
             ],
             "performers": [
-                performer("valcia", cosmic["valcia"], valcia_keys, "destination-from-post-path-approx", *valcia_note, starts["valcia"]),
-                performer("jupiter", cosmic["jupiter"], cosmic_keys, "lip-seen-path-approx", *cosmic_note, starts["jupiter"]),
-                performer("neptune", cosmic["neptune"], cosmic_keys, "inferred", *cosmic_note, starts["neptune"]),
-                performer("uranus", cosmic["uranus"], cosmic_keys, "inferred", *cosmic_note, starts["uranus"]),
-                performer("pluto", cosmic["pluto"], cosmic_keys, "inferred", *cosmic_note, starts["pluto"]),
-                performer("saturn", cosmic["saturn"], cosmic_keys, "inferred", *cosmic_note, starts["saturn"]),
-                performer("venus", cosmic["venus"], cosmic_keys, "lip-seen-path-approx", *cosmic_note, starts["venus"]),
-                performer("mars", cosmic["mars"], cosmic_keys, "lip-seen-path-approx", *cosmic_note, starts["mars"]),
-                performer("mercury", cosmic["mercury"], cosmic_keys, "lip-seen-path-approx", *cosmic_note, starts["mercury"]),
-                performer("moon", cosmic["moon"], cosmic_keys, "lip-seen-path-approx", *cosmic_note, starts["moon"]),
-                performer("chibi", cosmic["chibi"], cosmic_keys, "lip-seen-path-approx", *cosmic_note, starts["chibi"]),
-                performer("tuxedo", cosmic["tuxedo"], cosmic_keys, "inferred", *cosmic_note, starts["tuxedo"]),
+                performer("valcia", cosmic["valcia"], cosmic_a_side, "post-timed-with-video", *valcia_note, starts["valcia"]),
+                performer("pluto", cosmic["pluto"], cosmic_a_side, "video-side-confirmed-end-offcamera", *cosmic_note_a, starts["pluto"]),
+                performer("saturn", cosmic["saturn"], cosmic_a_side, "video-side-confirmed-end-offcamera", *cosmic_note_a, starts["saturn"]),
+                performer("uranus", cosmic["uranus"], cosmic_d_side, "video-side-confirmed-end-offcamera", *cosmic_note_d, starts["uranus"]),
+                performer("neptune", cosmic["neptune"], cosmic_d_side, "video-side-confirmed-end-offcamera", *cosmic_note_d, starts["neptune"]),
+                performer("venus", cosmic["venus"], cosmic_thrust, "video-thrust-steps", *cosmic_note_thrust, starts["venus"]),
+                performer("mars", cosmic["mars"], cosmic_thrust, "video-thrust-steps", *cosmic_note_thrust, starts["mars"]),
+                performer("jupiter", cosmic["jupiter"], cosmic_thrust, "video-thrust-steps", *cosmic_note_thrust, starts["jupiter"]),
+                performer("mercury", cosmic["mercury"], cosmic_thrust, "video-thrust-steps", *cosmic_note_thrust, starts["mercury"]),
+                performer("moon", cosmic["moon"], cosmic_tip, "video-thrust-tip", *cosmic_note_tip, starts["moon"]),
+                performer("chibi", cosmic["chibi"], cosmic_tip, "video-thrust-tip", *cosmic_note_tip, starts["chibi"]),
+                performer("tuxedo", cosmic["tuxedo"], cosmic_tuxedo, "video-stage-anchor", *tuxedo_note, starts["tuxedo"]),
             ],
         },
         {
