@@ -1,0 +1,120 @@
+{
+  "name": {
+    "ko": "클럽 eX · 시나가와 프린스 호텔",
+    "ja": "クラブeX・品川プリンスホテル"
+  },
+  "show": {
+    "ko": "프리티 가디언 세일러 문 -Shining Theater Shinagawa Tokyo-",
+    "ja": "美少女戦士セーラームーン -Shining Theater Shinagawa Tokyo-"
+  },
+  "sources": [
+    {
+      "what": "hall-spec",
+      "url": "https://www.princehotels.co.jp/shinagawa/clubex/about.html",
+      "note": "Area 415.265 m2, ceiling 7.9 m, capacity 450 including 2F balcony rooms (15 rooms, 108 seats). Standard circular stage inner diameter 4 m / outer 6 m, hanamichi 8.83 m × 2.0 m, lift 0–80 cm. Those stage figures are the venue's stock layout, not the STST set."
+    }
+  ],
+  "map": {
+    "width": 841,
+    "height": 611,
+    "originPx": [
+      422,
+      298
+    ],
+    "pxPerMeter": 26.7
+  },
+  "hall": {
+    "diameterM": 23.0,
+    "areaM2": 415.265,
+    "ceilingM": 7.9,
+    "note": "Diameter treats the published floor area as a circle. The real room is a round hall, not a perfect disc."
+  },
+  "stage": {
+    "mainHeightM": 0.72,
+    "thrustHeightM": 0.48,
+    "stepHeightM": 0.2,
+    "mainRectPx": [
+      230,
+      70,
+      610,
+      230
+    ],
+    "thrustRectPx": [
+      348,
+      200,
+      494,
+      362
+    ],
+    "stepRectPx": [
+      330,
+      355,
+      512,
+      400
+    ],
+    "thrustTipPx": [
+      416,
+      362
+    ],
+    "stageFrontPx": [
+      420,
+      230
+    ],
+    "note": "The blue circle on the route drawing is taken as the hall wall. Its pixel radius is about 307, and the published floor area (415.265 m2) is treated as a 23 m circle, which sets the scale at 26.7 px/m. On that scale the drawn thrust is about 5.5 m wide and 4.6 m long. The stock hanamichi (8.83 m × 2.0 m) is a different, narrower runway and was not used as this show's thrust. Deck height sits inside the venue's 0–80 cm lift range but was not measured on site."
+  },
+  "seating": {
+    "eyeHeightM": 1.15,
+    "psPlatformM": 0.4,
+    "headRadiusM": 0.14,
+    "headCenterM": 1.22,
+    "note": "1F P and S are on one flat floor (no rake). Only PS sofas sit on a raised platform. Platform height is an estimate, not a measured riser."
+  },
+  "balcony": {
+    "approximate": true,
+    "rooms": 15,
+    "seats": 108,
+    "floorM": 3.35,
+    "note": "2F is 15 balcony rooms, 108 seats, from the venue page. Positions and height are not from a 2F chart."
+  },
+  "doors": [
+    {
+      "id": 1,
+      "px": [
+        150,
+        175
+      ],
+      "label": {
+        "ko": "1번 문 · 로비",
+        "ja": "ドア1・ロビー"
+      },
+      "approx": true
+    },
+    {
+      "id": 2,
+      "px": [
+        95,
+        455
+      ],
+      "label": {
+        "ko": "2번 문",
+        "ja": "ドア2"
+      },
+      "approx": true
+    },
+    {
+      "id": 3,
+      "px": [
+        755,
+        455
+      ],
+      "label": {
+        "ko": "3번 문",
+        "ja": "ドア3"
+      },
+      "approx": true
+    }
+  ],
+  "numbering": {
+    "ko": "칸 위치는 동선 그림의 밑바탕 좌석도에서 가져왔습니다. 줄은 무대에 가까운 쪽이 1열입니다. 각 줄의 1번은 중앙 통로에 가까운 끝입니다. 2026년 12월 공식 1층 좌석표 사진은 빛 반사로 글자 단위까지 읽히지 않아, 번호와 일부 P/S/PS 구분은 근사입니다. 작성자 포스트에는 새 배치도가 이전보다 약 20석 많아 보인다고 되어 있어, 이 칸 수와 공식 표가 다를 수 있습니다.",
+    "ja": "マスの位置は動線図の下絵から取りました。列はステージに近い方が1列です。各列の1番は中央通路に近い端です。2026年12月の公式1階座席表は反射で文字まで読めず、番号と一部のP/S/PS区分は近似です。投稿には新しい配置図が以前より約20席多く見えるとあり、このマス数と公式表は違うことがあります。"
+  }
+}
